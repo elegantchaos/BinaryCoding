@@ -24,11 +24,13 @@ extension ZeroTerminatedStringCoder: StringDecodingPolicy {
             bytes.append(byte)
         }
         
-        guard let string = String(bytes: bytes, encoding: encoding) else {
-            throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "Couldn't decode string as \(encoding)"))
+        // Legacy records occasionally carry bytes that are not valid in the
+        // configured encoding; decode them lossily rather than failing the
+        // whole record.
+        if let string = String(bytes: bytes, encoding: encoding) {
+            return string
         }
-        
-        return string
+        return String(decoding: bytes, as: UTF8.self)
     }
 }
 

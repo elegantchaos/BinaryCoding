@@ -18,11 +18,13 @@ extension LengthStringCoder: StringDecodingPolicy {
     public func decodeString(with decoder: BinaryDecoder) throws -> String {
         let length = try decoder.decode(UInt32.self)
         let data = try decoder.decodeArray(of: UInt8.self, count: Int(length))
-        guard let string = String(bytes: data, encoding: encoding) else {
-            throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "Couldn't decode string as \(encoding)"))
+        // Legacy records occasionally carry bytes that are not valid in the
+        // configured encoding; decode them lossily rather than failing the
+        // whole record.
+        if let string = String(bytes: data, encoding: encoding) {
+            return string
         }
-        
-        return string
+        return String(decoding: data, as: UTF8.self)
     }
 }
 
