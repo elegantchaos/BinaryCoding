@@ -1,34 +1,15 @@
 {
-  "object": {
-    "pins": [
-      {
-        "package": "Bytes",
-        "repositoryURL": "https://github.com/elegantchaos/Bytes.git",
-        "state": {
-          "branch": null,
-          "revision": "545ee631d20b34cd9599f65c979c26e3384d5bf7",
-          "version": "0.3.3"
-        }
-      },
-      {
-        "package": "Matchable",
-        "repositoryURL": "https://github.com/elegantchaos/Matchable.git",
-        "state": {
-          "branch": null,
-          "revision": "d53e807009960aafbd54f6229c2542f906628b38",
-          "version": "1.0.7"
-        }
-      },
-      {
-        "package": "XCTestExtensions",
-        "repositoryURL": "https://github.com/elegantchaos/XCTestExtensions.git",
-        "state": {
-          "branch": null,
-          "revision": "40da6a09823c8a9bfa68b6487e92d86b8e8a821e",
-          "version": "1.5.1"
-        }
+  "originHash" : "21e106492d7934fd292ab7c60143f906ba4780c2cb3c9c46076d7ccbffb400da",
+  "pins" : [
+    {
+      "identity" : "bytes",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/elegantchaos/Bytes.git",
+      "state" : {
+        "revision" : "545ee631d20b34cd9599f65c979c26e3384d5bf7",
+        "version" : "0.3.3"
       }
-    ]
-  },
-  "version": 1
+    }
+  ],
+  "version" : 3
 }

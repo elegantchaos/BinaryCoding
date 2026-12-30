@@ -6,7 +6,7 @@
 import Bytes
 import Foundation
 
-public struct Tag {
+public struct Tag: Sendable {
     public let tag: UInt32
     
     public init(_ tag: UInt32) {

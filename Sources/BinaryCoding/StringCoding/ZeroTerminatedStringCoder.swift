@@ -5,7 +5,9 @@
 
 import Foundation
 
-public struct ZeroTerminatedStringCoder {
+// String.Encoding is an immutable Foundation value type that predates
+// Sendable; the wrapper adds no mutable state.
+public struct ZeroTerminatedStringCoder: @unchecked Sendable {
     public static let defaultInstance = ZeroTerminatedStringCoder(encoding: .utf8)
 
     public let encoding: String.Encoding

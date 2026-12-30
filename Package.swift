@@ -1,4 +1,4 @@
-// swift-tools-version:5.5
+// swift-tools-version: 6.4
 
 // -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 //  Created by Sam Deane on 21/02/2022.
@@ -10,7 +10,7 @@ import PackageDescription
 let package = Package(
     name: "BinaryCoding",
     platforms: [
-        .macOS(.v12), .iOS(.v15), .tvOS(.v15), .watchOS(.v8),
+        .macOS(.v27), .iOS(.v15), .tvOS(.v15), .watchOS(.v8),
     ],
     products: [
         .library(
@@ -19,7 +19,6 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/elegantchaos/Bytes.git", from: "0.3.3"),
-        .package(url: "https://github.com/elegantchaos/XCTestExtensions.git", from: "1.5.1"),
     ],
     targets: [
         .target(
@@ -27,6 +26,6 @@ let package = Package(
             dependencies: ["Bytes"]),
         .testTarget(
             name: "BinaryCodingTests",
-            dependencies: ["BinaryCoding", "XCTestExtensions"]),
+            dependencies: ["BinaryCoding"]),
     ]
 )

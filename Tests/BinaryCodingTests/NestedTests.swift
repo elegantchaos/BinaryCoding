@@ -3,12 +3,12 @@
 //  All code (c) 2022 - present day, Elegant Chaos Limited.
 // -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 
-import XCTest
-import XCTestExtensions
+import Foundation
+import Testing
 
 @testable import BinaryCoding
 
-final class NestedCodingTests: XCTestCase {
+struct NestedCodingTests {
     struct Inner: BinaryCodable, Equatable{
         let string: String
         let int: Int
@@ -25,7 +25,7 @@ final class NestedCodingTests: XCTestCase {
         let middle: Middle
     }
 
-    func testNestedEncoding() throws {
+    @Test func NestedEncoding() throws {
         let value = Outer(int: 0x123456789ABCDEF, string: "Outer", middle: .init(inner: .init(string: "Inner", int: 0x123456789ABCDEF) /*,  array: [.init(string: "Array", int: 0x123456789ABCDEF)] */))
         let encoder = DataEncoder()
         let expected = Data([0xEF, 0xCD, 0xAB, 0x89, 0x67, 0x45, 0x23, 0x01, 0x4F, 0x75, 0x74, 0x65, 0x72, 0x00, 0x49, 0x6E, 0x6E, 0x65, 0x72, 0x00, 0xEF, 0xCD, 0xAB, 0x89, 0x67, 0x45, 0x23, 0x01])
@@ -36,10 +36,10 @@ final class NestedCodingTests: XCTestCase {
             s.append(String(format: "0x%02X", byte))
         }
         print(s.joined(separator: ", "))
-        XCTAssertEqual(data, expected)
+        #expect(data == expected)
     }
 
-    func testNestedDecoding() throws {
+    @Test func NestedDecoding() throws {
         let expected = Outer(int: 0x123456789ABCDEF, string: "Outer", middle: .init(inner: .init(string: "Inner", int: 0x123456789ABCDEF) /*, array: [.init(string: "Array", int: 0x123456789ABCDEF)] */))
         let data = Data([0xEF, 0xCD, 0xAB, 0x89, 0x67, 0x45, 0x23, 0x01, 0x4F, 0x75, 0x74, 0x65, 0x72, 0x00, 0x49, 0x6E, 0x6E, 0x65, 0x72, 0x00, 0xEF, 0xCD, 0xAB, 0x89, 0x67, 0x45, 0x23, 0x01])
         let decoder = DataDecoder(data: data)
@@ -49,7 +49,7 @@ final class NestedCodingTests: XCTestCase {
         print(decoded)
         print(expected)
 
-        XCTAssertEqual(decoded, expected)
+        #expect(decoded == expected)
     }
 
 }
